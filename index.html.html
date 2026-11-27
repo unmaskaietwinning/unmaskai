@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNMASK AI: International Teams</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#141a36; --panel:#1d2550; --card:#273062; --ink:#f3f1ea; --muted:#a9b0d6; --line:#3a4580;
+  --accent:#f2a93b;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){color-scheme:light;--bg:#eceff9;--panel:#fff;--card:#dfe4f6;--ink:#161c3a;--muted:#525a86;--line:#b9c1e4}
+}
+:root[data-theme="light"]{color-scheme:light;--bg:#eceff9;--panel:#fff;--card:#dfe4f6;--ink:#161c3a;--muted:#525a86;--line:#b9c1e4}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 48px}
+h1,h2,.id,.nm{font-family:"Special Elite","Courier New",monospace;font-weight:400}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:0 0 10px}
+h1 span{color:var(--accent)}
+.lead{max-width:62ch;color:var(--muted);margin:0 0 26px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tab{flex:1 0 auto;min-width:130px;text-align:left;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--tc);color:#1a1a2e;opacity:.72;padding:10px 14px;cursor:pointer;font:inherit}
+.tab b{display:block;font-family:"Special Elite","Courier New",monospace;font-weight:400;font-size:17px}
+.tab small{color:inherit}
+.tab[aria-selected="true"]{opacity:1;box-shadow:inset 0 -5px 0 rgba(26,26,46,.55)}
+.file{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:0 12px 12px 12px;padding:20px 18px 24px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h2{font-size:26px;margin:0}
+.meta{color:var(--muted);font-size:14px}
+.btn{border:1px solid var(--accent);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn:hover{background:var(--accent);color:#1a1a2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.card{perspective:700px;border:0;background:none;padding:0;height:150px;cursor:pointer;font:inherit;color:inherit}
+.in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.card[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px solid var(--line)}
+.front{background:var(--card)}
+.front svg{width:64px;height:64px;color:var(--accent)}
+.id{font-size:15px;color:var(--muted)}
+.back{transform:rotateY(180deg);background:var(--accent);color:#1a1a2e;border-color:transparent;text-align:center}
+.fl{font-size:28px;line-height:1}
+.nm{font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.pl{font-size:13px}
+.card:focus-visible,.tab:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{margin-top:22px;color:var(--muted);font-size:14px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){.in{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mask" viewBox="0 0 64 64">
+    <path fill="currentColor" d="M6 18c16-9 36-9 52 0 2 18-6 33-26 40C12 51 4 36 6 18z"/>
+    <path fill="var(--card)" d="M15 27c5-2 11-1 14 3-3 5-10 6-14 2-1-2-1-4 0-5zM49 27c-5-2-11-1-14 3 3 5 10 6 14 2 1-2 1-4 0-5z"/>
+    <path fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round" d="M24 47c5 3 11 3 16 0"/>
+  </symbol>
+</svg>
+<div class="wrap">
+  <h1>UNMASK <span>AI</span>: International Teams</h1>
+  <p class="lead">Four international mixed teams, 64 investigators ready to unmask AI. Click on the masks to find out who’s in each team and which team you’re in!</p>
+  <div class="tabs" role="tablist" aria-label="Team case files" id="tabs"></div>
+  <section class="file" id="file" role="tabpanel" aria-live="polite"></section>
+  <p class="note">Students appear by first name and initial only. Each team brings together students from Türkiye, Greece, Czechia and Croatia.</p>
+</div>
+<script>
+const C={TR:['🇹🇷','Türkiye'],GR:['🇬🇷','Greece'],CZ:['🇨🇿','Czechia'],HR:['🇭🇷','Croatia']};
+const T=[
+{n:'Cappadocia',c:'#c9a27a',g:[['Şanlıurfa','TR','Zeynep,Irmak'],['Greece','GR','George,Gregory'],['Marmaris','TR','Mehmet,Ela,Selin'],['Czechia','CZ','Veronika S.,Ondřej B.,Stella B.'],['Antalya','TR','Bade,Beren'],['Croatia','HR','Ana,Hana C.,Paola P.,Lara']]},
+{n:'Olympia',c:'#6cc1f2',g:[['Şanlıurfa','TR','Aslı,Halit'],['Greece','GR','Manos,Anastasia'],['Marmaris','TR','Melisa,Efe,Mahmut Ege'],['Czechia','CZ','Radek R.,Nikol P.,Filip F.'],['Antalya','TR','Melin,Rüzgar'],['Croatia','HR','Lucija,Majda,Marlena,Matea']]},
+{n:'Rijeka',c:'#f08fb6',g:[['Şanlıurfa','TR','Efe,Emel,Şirin'],['Greece','GR','Constantine'],['Marmaris','TR','Medina,İmran'],['Czechia','CZ','Michal V.,Andrea K.,Filip V.,Dora B.'],['Antalya','TR','Ecenaz,Timaf'],['Croatia','HR','Paola C.,Antonio,Petra,Tamara']]},
+{n:'Brno',c:'#6fcf8f',g:[['Şanlıurfa','TR','Hira,Pınar,Ecrin'],['Greece','GR','Joel,Irene'],['Marmaris','TR','Merve,Fırat'],['Czechia','CZ','Natálie M.,Liliana V.,Giovanni J.,Dorota S.'],['Antalya','TR','Kerem,Kuzey'],['Croatia','HR','Leona,Lana,Hana P.']]}
+];
+const tabs=document.getElementById('tabs'),file=document.getElementById('file');
+let cur=0;
+const agents=t=>{const a=[];t.g.forEach(([p,cc,s])=>s.split(',').forEach(n=>a.push({n,p,cc})));return a};
+T.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='tab';b.role='tab';b.id='tab'+i;b.style.setProperty('--tc',t.c);
+  b.innerHTML='<b>'+t.n+'</b><small>'+agents(t).length+' agents</small>';
+  b.onclick=()=>show(i);tabs.appendChild(b);
+});
+function show(i){
+  cur=i;const t=T[i],a=agents(t);
+  document.documentElement.style.setProperty('--accent',t.c);
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  file.setAttribute('aria-labelledby','tab'+i);
+  const countries=new Set(a.map(x=>x.cc)).size;
+  file.innerHTML='<div class="bar"><div><h2>Team '+t.n+'</h2><div class="meta">'+a.length+' agents from '+countries+' countries · <span id="cnt">0</span> unmasked</div></div><button class="btn" id="all">Unmask the team</button></div><div class="grid" id="grid"></div>';
+  const grid=document.getElementById('grid');
+  a.forEach((x,k)=>{
+    const id=t.n[0]+'-'+String(k+1).padStart(2,'0');
+    const c=document.createElement('button');
+    c.className='card';c.setAttribute('aria-pressed','false');
+    c.setAttribute('aria-label','Agent '+id+', masked. Press to unmask.');
+    c.innerHTML='<div class="in"><div class="f front"><svg aria-hidden="true"><use href="#mask"/></svg><span class="id">Agent '+id+'</span></div><div class="f back"><span class="fl">'+C[x.cc][0]+'</span><span class="nm">'+x.n+'</span><span class="pl">'+x.p+(x.p===C[x.cc][1]?'':', '+C[x.cc][1])+'</span></div></div>';
+    c.onclick=()=>{flip(c,c.getAttribute('aria-pressed')!=='true',id,x.n);count()};
+    grid.appendChild(c);
+  });
+  document.getElementById('all').onclick=function(){
+    const cards=[...grid.children],open=cards.some(c=>c.getAttribute('aria-pressed')!=='true');
+    cards.forEach(c=>flip(c,open));count();
+    this.textContent=open?'Mask the team again':'Unmask the team';
+  };
+}
+function flip(c,on,id,n){
+  c.setAttribute('aria-pressed',on);
+  const lab=c.querySelector('.id').textContent.replace('Agent ','');
+  c.setAttribute('aria-label',on?'Agent '+lab+', unmasked: '+c.querySelector('.nm').textContent+'. Press to mask.':'Agent '+lab+', masked. Press to unmask.');
+}
+function count(){document.getElementById('cnt').textContent=document.querySelectorAll('.card[aria-pressed="true"]').length}
+show(0);
+</script>
+</body>
+</html>

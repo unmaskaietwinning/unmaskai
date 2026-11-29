@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNMASK AI: Team Brno</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#141a36;--panel:#1d2550;--card:#273062;--view:#161c40;--ink:#f3f1ea;--muted:#a9b0d6;--line:#3a4580;--accent:#6fcf8f}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#eceff9;--panel:#fff;--card:#e4e8f7;--view:#cfd6ee;--ink:#161c3a;--muted:#525a86;--line:#b9c1e4}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 16px 44px}
+h1,h2,.nm,.id{font-family:"Special Elite","Courier New",monospace;font-weight:400}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0}h1 span{color:var(--accent)}
+.lead{max-width:62ch;color:var(--muted);margin:8px 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h2{font-size:26px;margin:0;border-bottom:4px solid var(--accent);display:inline-block}
+.btn{border:1px solid var(--accent);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn:hover{background:var(--accent);color:#1a1a2e}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.foot{margin-top:22px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:inherit;font:inherit;cursor:pointer}
+.view{position:relative;height:100px;border-radius:8px;background:var(--view);display:grid;place-items:center;overflow:hidden}
+.view::before,.view::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--accent)}
+.view::before{top:6px;left:6px;border-right:0;border-bottom:0}.view::after{bottom:6px;right:6px;border-left:0;border-top:0}
+.view svg{width:62px;height:62px;color:var(--accent);opacity:.4;transition:opacity .3s}
+.card[data-s="2"] .view svg{opacity:1}
+.line{position:absolute;left:0;right:0;top:-8px;height:6px;background:var(--accent);box-shadow:0 0 14px 4px var(--accent);opacity:0}
+.card[data-s="1"] .line{animation:sweep var(--dur,1s) linear forwards}
+@keyframes sweep{0%{top:-8px;opacity:1}100%{top:100%;opacity:1}}
+.info{display:grid;margin-top:8px;min-height:62px}
+.info>*{grid-area:1/1}
+.pend{color:var(--muted);font-size:14px}
+.id{display:block;font-size:15px;color:var(--ink)}
+.done{visibility:hidden}
+.card[data-s="2"] .done{visibility:visible}.card[data-s="2"] .pend{visibility:hidden}
+.nm{display:block;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.pl{display:block;font-size:13px;color:var(--muted)}
+.ok{display:block;font-size:12px;color:var(--accent)}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:0 0 16px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+@media (prefers-reduced-motion:reduce){.line{display:none}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UNMASK <span>AI</span></h1>
+  <p class="lead">Sixteen investigators from four countries, ready to unmask AI. Tap a profile to scan it and find out who is really behind it!</p>
+  <div class="bar"><h2>Team Brno</h2><div><span class="meta" aria-live="polite"><span id="cnt">0</span> of 16 verified</span> &nbsp; <button class="btn" id="all">Scan the whole team</button></div></div>
+  <div class="prog" aria-hidden="true"><i id="pg"></i></div><div class="grid" id="grid"></div>
+  <p class="foot">Students appear by first name and initial only.</p>
+</div>
+<script>
+const C={TR:['🇹🇷','Türkiye'],GR:['🇬🇷','Greece'],CZ:['🇨🇿','Czechia'],HR:['🇭🇷','Croatia']};
+const T=[
+{n:'Brno',c:'#6fcf8f',g:[['Şanlıurfa','TR','Hira,Pınar,Ecrin'],['Greece','GR','Joel,Irene'],['Marmaris','TR','Merve,Fırat'],['Czechia','CZ','Natálie M.,Liliana V.,Giovanni J.,Dorota S.'],['Antalya','TR','Kerem,Kuzey'],['Croatia','HR','Leona,Lana,Hana P.']]}
+];
+const t=T[0],a=[];
+t.g.forEach(([p,cc,s])=>s.split(',').forEach(n=>a.push({n,p,cc})));
+const place=x=>C[x.cc][0]+' '+x.p+(x.p===C[x.cc][1]?'':', '+C[x.cc][1]);
+const grid=document.getElementById('grid'),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1000;
+const cards=a.map((x,k)=>{
+  const id=t.n[0]+'-'+String(k+1).padStart(2,'0'),b=document.createElement('button');
+  b.className='card';b.dataset.s='0';
+  b.style.setProperty('--dur',dur+'ms');
+  b.setAttribute('aria-label','Profile '+id+', unverified. Press to scan.');
+  b.innerHTML='<span class="view" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 58c2-14 11-21 22-21s20 7 22 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="line"></span></span><span class="info"><span class="pend"><span class="id">Profile '+id+'</span><span class="st">Unverified. Tap to scan</span></span><span class="done"><span class="nm">'+x.n+'</span><span class="pl">'+place(x)+'</span><span class="ok">✔ Verified human</span></span></span>';
+  const o={b,id,n:x.n};b.onclick=()=>scan(o);grid.appendChild(b);return o;
+});
+function scan(o,instant){
+  if(o.b.dataset.s!=='0')return;
+  o.b.dataset.s='1';o.b.querySelector('.st').textContent='Scanning…';
+  setTimeout(()=>{o.b.dataset.s='2';o.b.setAttribute('aria-label','Profile '+o.id+', verified: '+o.n+'.');count()},dur);
+}
+function count(){
+  const n=cards.filter(c=>c.b.dataset.s==='2').length;
+  document.getElementById('cnt').textContent=n;
+  document.getElementById('pg').style.width=(n/16*100)+'%';
+}
+document.getElementById('all').onclick=function(){
+  if(cards.every(c=>c.b.dataset.s==='2')){
+    cards.forEach(c=>{c.b.dataset.s='0';c.b.querySelector('.st').textContent='Unverified. Tap to scan';c.b.setAttribute('aria-label','Profile '+c.id+', unverified. Press to scan.')});
+    count();this.textContent='Scan the whole team';return;
+  }
+  cards.forEach((c,i)=>setTimeout(()=>scan(c),i*110));
+  this.textContent='Reset the scan';
+};
+</script>
+</body>
+</html>
